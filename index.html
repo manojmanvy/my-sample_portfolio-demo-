@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manoj Sundar • Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/">Manoj Sundar</a>
+      <div>
+        <a class="nav-link text-white d-inline" href="/#projects">Projects</a>
+        <a class="nav-link text-white d-inline" href="/contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-light py-5">
+    <div class="container text-center">
+      <!-- optional image -->
+      <img src="{{ url_for('static', filename='images/professional.jpg') }}" alt="My Photo" width="200">
+      <h1 class="display-5">Hi, I'm Manoj 👋</h1>
+      <p class="lead">Aspiring software Development<br>
+        Python Developer Intern • Web Scraping • Data Analysis</p>
+      <a class="btn btn-primary" href="#projects">See projects</a>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <section id="about" class="mb-5">
+      <h2>OVERVIEW</h2>
+      <p>I'm passionate about technology, innovation, and learning. When I'm not coding or studying, you can find me exploring new interests or connecting with like-mind</p>
+    </section>
+
+    <section id="projects" class="mb-5">
+      <h2>Projects</h2>
+      <div class="row">
+        {% for p in projects %}
+        <div class="col-md-4 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ p.title }}</h5>
+              <p class="card-text">{{ p.desc }}</p>
+              <a href="{{ p.link }}" class="btn btn-outline-primary btn-sm">View</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="skills" class="mb-5">
+      <h2>Technical Skills</h2>
+      <ul class="list-inline">
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Python programming</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">SQL Queries</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Flask</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Selenium</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Frondend</li>
+      </ul>
+    </section>
+
+    <section id="skills" class="mb-5">
+      <h2>Soft Skills</h2>
+      <ul class="list-inline">
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Team work</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Leadership</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Time management</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Quick learner</li>
+        <li class="list-inline-item badge bg-secondary p-2 m-1">Frondend</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="bg-dark text-white py-3">
+    <div class="container text-center">
+      © {{ 2025 }} Manoj • <a class="text-white" href="/contact">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
